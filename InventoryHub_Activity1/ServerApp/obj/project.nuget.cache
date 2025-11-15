@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "Bwme/2flh6c=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\axg1351\\OneDrive\\Desktop\\InventoryHub_Activity1_Submission\\InventoryHub_Activity1\\ServerApp\\ServerApp.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\axg1351\\.nuget\\packages\\microsoft.aspnetcore.openapi\\9.0.11\\microsoft.aspnetcore.openapi.9.0.11.nupkg.sha512",
+    "C:\\Users\\axg1351\\.nuget\\packages\\microsoft.openapi\\1.6.17\\microsoft.openapi.1.6.17.nupkg.sha512"
+  ],
+  "logs": []
+}

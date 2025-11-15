@@ -1,0 +1,10 @@
+{
+    "profiles":  {
+                     "ServerApp":  {
+                                       "applicationUrl":  "https://localhost:5001"
+                                   },
+                     "ClientApp":  {
+                                       "applicationUrl":  "https://localhost:7001"
+                                   }
+                 }
+}

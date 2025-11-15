@@ -1,0 +1,87 @@
+﻿@page "/fetchproducts"
+@inject HttpClient Http
+@inject ILogger<FetchProducts> Logger
+
+<h3>Product List</h3>
+
+@if (isLoading)
+{
+    <p><em>Loading products...</em></p>
+}
+else if (errorMessage != null)
+{
+    <div class="alert alert-danger">
+        <strong>Error:</strong> @errorMessage
+    </div>
+}
+else if (products?.Length == 0)
+{
+    <p>No products available.</p>
+}
+else
+{
+    <ul>
+        @foreach (var product in products!)
+        {
+            <li>
+                <strong>@product.Name</strong> - $@product.Price
+                <small class="text-muted">(Stock: @product.Stock)</small>
+            </li>
+        }
+    </ul>
+}
+
+@code {
+    private Product[]? products;
+    private bool isLoading = true;
+    private string? errorMessage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        isLoading = true;
+        errorMessage = null;
+
+        try
+        {
+            var response = await Http.GetAsync("api/productlist");
+            if (!response.IsSuccessStatusCode)
+            {
+                errorMessage = $"Server error: {response.StatusCode}";
+                return;
+            }
+
+            var json = await response.Content.ReadAsStringAsync();
+            var options = new System.Text.Json.JsonSerializerOptions
+            {
+                PropertyNameCaseInsensitive = true
+            };
+            products = System.Text.Json.JsonSerializer.Deserialize<Product[]>(json, options) ?? Array.Empty<Product>();
+        }
+        catch (HttpRequestException)
+        {
+            errorMessage = "Network error. Check connection.";
+        }
+        catch (System.Text.Json.JsonException)
+        {
+            errorMessage = "Invalid data format from server.";
+        }
+        catch (Exception ex)
+        {
+            errorMessage = "Unexpected error.";
+            Logger.LogError(ex, "Fetch failed");
+        }
+        finally
+        {
+            isLoading = false;
+            StateHasChanged();
+        }
+    }
+
+    public class Product
+    {
+        public int Id { get; set; }
+        public string Name { get; set; } = string.Empty;
+        public double Price { get; set; }
+        public int Stock { get; set; }
+    }
+}
